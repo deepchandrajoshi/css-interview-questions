@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CSS – 58+ FAQ (Detailed)</title>
+    <style>
+      :root {
+        --bg: #f7f7fb;
+        --fg: #222;
+        --card: #fff;
+        --muted: #666;
+        --primary: #2b6cb0;
+        --border: #e5e7eb;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 24px;
+        background: var(--bg);
+        color: var(--fg);
+        font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue", Arial;
+      }
+      header {
+        max-width: 1100px;
+        margin: 0 auto 16px auto;
+      }
+      h1 {
+        margin: 0 0 6px 0;
+        font-size: clamp(26px, 4vw, 40px);
+        color: #111;
+        background-color: rgb(223, 223, 49);
+        text-align: center;
+        border-radius: 20px;
+        padding: 10px;
+      }
+      .sub {
+        color: var(--muted);
+        text-align: center;
+        margin-top: 6px;
+        max-width: 1100px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .toc,
+      .section {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .toc {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px 16px;
+        margin-bottom: 16px;
+      }
+      .toc a {
+        color: var(--primary);
+        text-decoration: none;
+      }
+      .toc a:hover {
+        text-decoration: underline;
+      }
+      .grid {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        margin-top: 8px;
+      }
+      details {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px 16px;
+      }
+      details + details {
+        margin-top: 10px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+        color: var(--primary);
+        outline: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* CODE BLOCK: copyable, clean (no dark backgrounds) */
+      .code-block {
+        position: relative;
+        margin: 14px 0;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: #fff;
+      }
+      .code-block pre {
+        margin: 0;
+        padding: 14px;
+        font-family: var(--mono);
+        font-size: 14px;
+        line-height: 1.45;
+        overflow: auto;
+        white-space: pre;
+        background: none; /* important: no background on pre itself */
+        color: inherit;
+      }
+      .copy-btn {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background: #f3f4f6;
+        border: 1px solid #d1d5db;
+        color: #111;
+        padding: 5px 8px;
+        border-radius: 6px;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .copy-btn:active {
+        transform: translateY(1px);
+      }
+      .backtop {
+        display: block;
+        margin-top: 10px;
+        font-size: 13px;
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .backtop:hover {
+        text-decoration: underline;
+        color: var(--primary);
+      }
+      .tag {
+        display: inline-block;
+        font-size: 12px;
+        color: #555;
+        background: #eef2ff;
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid #e0e7ff;
+        margin-left: 6px;
+        margin-left: auto;
+      }
+      .hr {
+        height: 1px;
+        background: var(--border);
+        margin: 22px 0;
+      }
+      .demo {
+        margin-top: 10px;
+        padding: 12px;
+        background: var(--card);
+        border-radius: 10px;
+        border: 1px solid var(--border);
+      }
+      .demo .box {
+        width: 90px;
+        height: 90px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        border-radius: 8px;
+        margin-right: 10px;
+      }
+      .hover {
+        background: steelblue;
+      }
+      .hover:hover {
+        background: tomato;
+      }
+      .transition {
+        background: #0ea5a0;
+        transition: transform 0.25s ease;
+      }
+      .transition:hover {
+        transform: scale(1.08);
+      }
+      .grid-demo {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .vars-demo {
+        padding: 10px;
+        border-radius: 8px;
+        background: linear-gradient(90deg, #ecfeff, #f0f9ff);
+        border: 1px solid #e6fffa;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b0d10;
+          --fg: #e6e6e6;
+          --card: #12151a;
+          --muted: #9aa3b2;
+          --primary: #8ab4ff;
+          --border: #1d232f;
+        }
+        .toc a {
+          color: #9ec1ff;
+        }
+        .copy-btn {
+          background: #1f2937;
+          color: #e6eef3;
+          border-color: #2b3240;
+        }
+        .code-block {
+          border-color: #2a2f3a;
+          background: transparent;
+        }
+      }
+      .top {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        background: #111;
+        color: #fff;
+        padding: 10px 12px;
+        border-radius: 999px;
+        text-decoration: none;
+      }
+      footer {
+        color: var(--muted);
+        margin-top: 28px;
+        text-align: center;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header id="top">
+      <h1>CSS Interview Questions & Answers</h1>
+      <p class="sub">This page contains <strong>58 carefully selected CSS interview questions</strong> with answers and examples. It’s designed to help beginners, learners, and job seekers prepare for interviews in a structured way. Use the <em>Jump to Section</em> below to quickly find topics of interest.</p>
+    </header>
+
+    <section class="toc" aria-label="Table of contents">
+      <strong>Jump to section:</strong>
+      <div class="grid" aria-hidden="false">
+        <a href="#basics">Basics</a>
+        <a href="#selectors">Selectors</a>
+        <a href="#box-model">Box Model</a>
+        <a href="#flexbox">Flexbox</a>
+        <a href="#grid">Grid</a>
+        <a href="#colors">Colors & Background</a>
+        <a href="#responsive">Responsive & Units</a>
+        <a href="#positioning">Positioning & Layout</a>
+        <a href="#media">Media & Images</a>
+        <a href="#animation">Animation & Transition</a>
+        <a href="#modern">Modern CSS</a>
+        <a href="#performance">Performance</a>
+        <a href="#a11y">Accessibility</a>
+        <a href="#practical">Practical Patterns</a>
+      </div>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- BASICS -->
+    <section id="basics" class="section">
+      <h2>Basics</h2>
+
+      <details open>
+        <summary>1) What is CSS? <span class="tag">Basics</span></summary>
+        <p>CSS (Cascading Style Sheets) is the language used to style HTML — control colors, layout, spacing, typography and visual behavior.</p>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>body { font-family: Arial, sans-serif; color: #111; }
+h1 { color: #2b6cb0; }</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>2) What are the three ways to apply CSS? <span class="tag">Basics</span></summary>
+        <p>Inline (style attribute), internal (inside &lt;style&gt;), external (linked CSS file). External is recommended for maintainability.</p>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>&lt;!-- Inline --&gt;
+&lt;h1 style="color:red"&gt;Hi&lt;/h1&gt;
+
+&lt;!-- Internal --&gt;
+&lt;style&gt; h1{ color:blue } &lt;/style&gt;
+
+&lt;!-- External --&gt;
+&lt;link rel="stylesheet" href="styles.css"&gt;</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>3) What is specificity? <span class="tag">Basics</span></summary>
+        <p>Specificity decides which rule wins: inline > ID > class/attribute/pseudo-class > element/pseudo-element. If equal, later rule wins.</p>
+      </details>
+
+      <details>
+        <summary>4) What is the cascade? <span class="tag">Basics</span></summary>
+        <p>The cascade combines multiple CSS rules from different sources (browser, user, author) and decides which rules apply based on origin, specificity and order.</p>
+      </details>
+
+      <details>
+        <summary>5) Class vs id? <span class="tag">Basics</span></summary>
+        <p>IDs are unique per page; classes can be reused. Prefer classes for styling and reserve IDs for unique anchors or JS hooks.</p>
+      </details>
+
+      <details>
+        <summary>6) How to comment in CSS? <span class="tag">Basics</span></summary>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>/* This is a CSS comment */</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>7) How do browsers apply default styles? <span class="tag">Basics</span></summary>
+        <p>Browsers apply user-agent styles (default styles). Use a reset (e.g., normalize.css) to get consistent baseline across browsers.</p>
+      </details>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- SELECTORS -->
+    <section id="selectors" class="section">
+      <h2>Selectors</h2>
+
+      <details>
+        <summary>8) Basic selector types? <span class="tag">Selectors</span></summary>
+        <p>Element, class, ID, attribute, descendant, child, adjacent sibling, general sibling, pseudo-class, and pseudo-element selectors.</p>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>p { color:red; }        /* element */
+.btn { padding:8px; }      /* class */
+#header { height:60px; }   /* ID */</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>9) Pseudo-classes vs pseudo-elements? <span class="tag">Selectors</span></summary>
+        <p>Pseudo-classes refer to states (:hover, :focus, :nth-child()). Pseudo-elements target sub-parts (::before, ::after, ::first-letter).</p>
+      </details>
+
+      <details>
+        <summary>10) How to use :nth-child()? <span class="tag">Selectors</span></summary>
+        <p>Selects elements based on position among siblings. Example: <code>li:nth-child(2n)</code> selects even list items.</p>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>ul li:nth-child(odd) { background:#f3f4f6; }</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>11) Attribute selectors? <span class="tag">Selectors</span></summary>
+        <p>Select elements by attributes: <code>a[target="_blank"]{}</code>, <code>input[type="email"]{}</code>.</p>
+      </details>
+
+      <details>
+        <summary>12) Selector performance tips? <span class="tag">Selectors</span></summary>
+        <p>Avoid very deep descendant selectors (like <code>ul li a span strong</code>); prefer class-based selectors and avoid expensive selectors in large lists.</p>
+      </details>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- BOX MODEL -->
+    <section id="box-model" class="section">
+      <h2>Box Model</h2>
+
+      <details>
+        <summary>13) Explain the box model. <span class="tag">Box Model</span></summary>
+        <p>Box model = content → padding → border → margin. Width/height behavior is influenced by <code>box-sizing</code>.</p>
+      </details>
+
+      <details>
+        <summary>14) What is <code>box-sizing: border-box</code>? <span class="tag">Box Model</span></summary>
+        <p><code>border-box</code> includes padding and border inside the element's width/height making sizing predictable.</p>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>*,*::before,*::after{box-sizing:border-box}</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>15) What is margin collapsing? <span class="tag">Box Model</span></summary>
+        <p>Vertical margins between block-level elements can collapse into a single margin equal to the largest one.</p>
+      </details>
+
+      <details>
+        <summary>16) Padding vs margin? <span class="tag">Box Model</span></summary>
+        <p>Padding is space inside the border (between content and border). Margin is space outside the border (between elements).</p>
+      </details>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- FLEXBOX -->
+    <section id="flexbox" class="section">
+      <h2>Flexbox</h2>
+
+      <details>
+        <summary>17) What is Flexbox? <span class="tag">Flexbox</span></summary>
+        <p>Flexbox is a one-dimensional layout model for arranging items along a row or column with flexible sizing and alignment.</p>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>.container{display:flex;justify-content:center;align-items:center}</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>18) Center horizontally & vertically with Flexbox? <span class="tag">Flexbox</span></summary>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>.wrap{display:flex;justify-content:center;align-items:center;height:200px}</code></pre>
+        </div>
+        <div class="demo"><div class="box" style="background: #2563eb">Centered</div></div>
+      </details>
+
+      <details>
+        <summary>19) Explain <code>flex</code> shorthand. <span class="tag">Flexbox</span></summary>
+        <p><code>flex: grow shrink basis</code>. <code>flex:1</code> typically equals <code>flex:1 1 0%</code>.</p>
+      </details>
+
+      <details>
+        <summary>20) Flexbox vs Grid? <span class="tag">Flexbox</span></summary>
+        <p>Use Flexbox for 1D (rows/columns). Use Grid for 2D (rows + columns). They complement each other.</p>
+      </details>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- GRID -->
+    <section id="grid" class="section">
+      <h2>Grid</h2>
+
+      <details>
+        <summary>21) What is CSS Grid? <span class="tag">Grid</span></summary>
+        <p>Grid is a two-dimensional layout system giving control over rows and columns using grid lines, tracks and areas.</p>
+      </details>
+
+      <details>
+        <summary>22) Basic Grid example. <span class="tag">Grid</span></summary>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}</code></pre>
+        </div>
+        <div class="demo grid-demo">
+          <div class="box" style="background: #2563eb">1</div>
+          <div class="box" style="background: #16a34a">2</div>
+          <div class="box" style="background: #f59e0b">3</div>
+        </div>
+      </details>
+
+      <details>
+        <summary>23) auto-fit vs auto-fill? <span class="tag">Grid</span></summary>
+        <p><code>auto-fit</code> collapses empty tracks, <code>auto-fill</code> fills with as many tracks as possible—use with <code>minmax()</code>.</p>
+      </details>
+
+      <details>
+        <summary>24) Using <code>grid-area</code>. <span class="tag">Grid</span></summary>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>.layout{grid-template-areas:"h h" "s m" "f f"}
+.header{grid-area:h}</code></pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- COLORS & BACKGROUND -->
+    <section id="colors" class="section">
+      <h2>Colors &amp; Background</h2>
+
+      <details>
+        <summary>25) Supported color formats? <span class="tag">Colors</span></summary>
+        <p>Named colors, hex (#rrggbb/#rgb), rgb(), rgba(), hsl(), hsla(), and newer formats (lab(), lch(), color()).</p>
+      </details>
+
+      <details>
+        <summary>26) Gradient backgrounds example. <span class="tag">Colors</span></summary>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>background:linear-gradient(90deg,#06b6d4,#3b82f6);</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>27) Opacity without affecting children? <span class="tag">Colors</span></summary>
+        <p>Use rgba()/hsla() for background alpha; <code>opacity</code> affects the entire element and its children.</p>
+      </details>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- RESPONSIVE & UNITS -->
+    <section id="responsive" class="section">
+      <h2>Responsive &amp; Units</h2>
+
+      <details>
+        <summary>28) What are media queries? <span class="tag">Responsive</span></summary>
+        <p>Media queries apply styles based on conditions (viewport width, height, resolution, orientation).</p>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>@media (max-width:600px){ .nav{display:none} }</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>29) Mobile-first vs Desktop-first? <span class="tag">Responsive</span></summary>
+        <p>Mobile-first: default styles for small screens + <code>min-width</code> queries. Desktop-first uses <code>max-width</code>. Mobile-first is preferred.</p>
+      </details>
+
+      <details>
+        <summary>30) px, em, rem, vw, vh differences? <span class="tag">Units</span></summary>
+        <p><code>px</code> absolute; <code>em</code> relative to parent font; <code>rem</code> to root font; <code>vw/vh</code> relative to viewport width/height.</p>
+      </details>
+
+      <details>
+        <summary>31) Fluid typography with <code>clamp()</code>? <span class="tag">Units</span></summary>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>font-size: clamp(1rem, 2.5vw, 1.5rem);</code></pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- POSITIONING & LAYOUT -->
+    <section id="positioning" class="section">
+      <h2>Positioning &amp; Layout</h2>
+
+      <details>
+        <summary>32) Position values (static, relative, absolute, fixed, sticky)? <span class="tag">Positioning</span></summary>
+        <p>Static: normal flow. Relative: offset from normal. Absolute: removed from flow & positioned relative to nearest positioned ancestor. Fixed: relative to viewport. Sticky: toggles between relative and fixed based on scroll.</p>
+      </details>
+
+      <details>
+        <summary>33) z-index and stacking context? <span class="tag">Positioning</span></summary>
+        <p>Z-index controls stacking order for positioned elements. New stacking contexts are created by position + z-index, transforms, opacity less than 1, mix-blend-mode, and certain CSS properties.</p>
+      </details>
+
+      <details>
+        <summary>34) Convert inline to block-level? <span class="tag">Layout</span></summary>
+        <p>Use <code>display:block</code> or <code>display:inline-block</code> to change behavior. Inline elements do not accept width/height; block elements do.</p>
+      </details>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- MEDIA & IMAGES -->
+    <section id="media" class="section">
+      <h2>Media &amp; Images</h2>
+
+      <details>
+        <summary>35) Responsive images with <code>srcset</code> & <code>sizes</code>? <span class="tag">Media</span></summary>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>&lt;img src="small.jpg"
+ srcset="small.jpg 480w, medium.jpg 800w, large.jpg 1200w"
+ sizes="(max-width:600px) 100vw, 50vw" alt="...">&lt;/img&gt;</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>36) Use of <code>object-fit</code>? <span class="tag">Media</span></summary>
+        <p><code>object-fit: cover;</code> makes media cover its container while preserving aspect ratio (may crop).</p>
+      </details>
+
+      <details>
+        <summary>37) What is an image map? <span class="tag">Media</span></summary>
+        <p>Image maps let different areas of one image link to different targets using <code>&lt;map&gt;</code> and <code>&lt;area&gt;</code>.</p>
+      </details>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- ANIMATION & TRANSITION -->
+    <section id="animation" class="section">
+      <h2>Animation &amp; Transition</h2>
+
+      <details>
+        <summary>38) What are CSS transitions? <span class="tag">Animation</span></summary>
+        <p>Transitions animate changes of CSS properties between states.</p>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>.btn{transition:background .25s ease}
+.btn:hover{background:tomato}</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>39) What are @keyframes animations? <span class="tag">Animation</span></summary>
+        <p>@keyframes defines animation sequences (with <code>animation</code> property to apply duration, timing, iterations).</p>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>@keyframes wiggle{0%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}100%{transform:rotate(-3deg)}}
+.icon{animation:wiggle .6s infinite}</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>40) Respecting <code>prefers-reduced-motion</code>? <span class="tag">A11y</span></summary>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important}
+}</code></pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- MODERN CSS -->
+    <section id="modern" class="section">
+      <h2>Modern CSS</h2>
+
+      <details>
+        <summary>41) CSS custom properties (variables)? <span class="tag">Modern</span></summary>
+        <p>Define with <code>--name</code> and use via <code>var(--name)</code>. Great for theming and tokens.</p>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>:root{--accent:#2563eb}
+.btn{background:var(--accent);color:#fff}</code></pre>
+        </div>
+        <div class="demo vars-demo"><span style="display: inline-block; padding: 8px 10px; background: var(--accent, #2563eb); color: #fff; border-radius: 6px">Demo</span></div>
+      </details>
+
+      <details>
+        <summary>42) What is <code>clamp()</code>? <span class="tag">Modern</span></summary>
+        <p><code>clamp(min, preferred, max)</code> constrains a value (useful for fluid typography).</p>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>font-size:clamp(1rem,2.5vw,1.5rem);</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>43) Container queries? <span class="tag">Modern</span></summary>
+        <p>Container queries let components respond to their container size instead of the viewport.</p>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>@container (min-width:400px){ .card{grid-template-columns:1fr 2fr} }</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>44) What is Subgrid? <span class="tag">Modern</span></summary>
+        <p>Subgrid allows a child grid to inherit the parent grid's tracks (supported in modern browsers) — useful for aligned nested grids.</p>
+      </details>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- PERFORMANCE -->
+    <section id="performance" class="section">
+      <h2>Performance</h2>
+
+      <details>
+        <summary>45) Optimize CSS for performance? <span class="tag">Performance</span></summary>
+        <ul>
+          <li>Minify & compress CSS</li>
+          <li>Inline critical CSS</li>
+          <li>Defer non-critical CSS</li>
+          <li>Avoid forced reflows in JS (batch reads/writes)</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>46) What is <code>will-change</code> and when to use it? <span class="tag">Performance</span></summary>
+        <p><code>will-change</code> hints the browser to optimize for upcoming changes (e.g., transform). Use sparingly.</p>
+      </details>
+
+      <details>
+        <summary>47) Handling vendor prefixes? <span class="tag">Performance</span></summary>
+        <p>Use Autoprefixer in your build step and check caniuse.com; don't hand-maintain prefixes unless necessary.</p>
+      </details>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- ACCESSIBILITY -->
+    <section id="a11y" class="section">
+      <h2>Accessibility</h2>
+
+      <details>
+        <summary>48) Accessible focus styles? <span class="tag">A11y</span></summary>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>button:focus-visible{outline:3px solid #ffd54f;outline-offset:3px}</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>49) Ensuring color contrast? <span class="tag">A11y</span></summary>
+        <p>Use tools to check WCAG contrast ratios (4.5:1 for normal text). Ensure sufficient contrast for readability.</p>
+      </details>
+
+      <details>
+        <summary>50) Avoid motion sickness? <span class="tag">A11y</span></summary>
+        <p>Respect <code>prefers-reduced-motion</code>, provide reduced-motion alternatives, and minimize parallax/fast animations.</p>
+      </details>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- PRACTICAL PATTERNS -->
+    <section id="practical" class="section">
+      <h2>Practical Patterns</h2>
+
+      <details>
+        <summary>51) CSS-only tooltip pattern? <span class="tag">Practical</span></summary>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>.tooltip{position:relative;display:inline-block}
+.tooltip .tip{position:absolute;bottom:120%;left:50%;transform:translateX(-50%);opacity:0;transition:.2s;pointer-events:none}
+.tooltip:hover .tip{opacity:1}</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>52) Responsive nav pattern? <span class="tag">Practical</span></summary>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>.nav{display:flex;gap:12px}
+@media(max-width:700px){.nav{display:none}}</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>53) Skeleton loader CSS? <span class="tag">Practical</span></summary>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>.skeleton{background:linear-gradient(90deg,#f3f4f6,#e6eef8,#f3f4f6);background-size:200% 100%;animation:load 1.2s infinite}
+@keyframes load{0%{background-position:200% 0}100%{background-position:-200% 0}}</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>54) Using <code>:focus-visible</code> polyfill? <span class="tag">Practical</span></summary>
+        <p>Use native <code>:focus-visible</code> when available and a small JS polyfill fallback for older browsers for better keyboard focus handling.</p>
+      </details>
+
+      <details>
+        <summary>55) Structuring CSS in large projects? <span class="tag">Best Practices</span></summary>
+        <p>Adopt an architecture (BEM, ITCSS, SMACSS), keep components modular, use variables for tokens, and document patterns.</p>
+      </details>
+
+      <details>
+        <summary>56) Design tokens & theme variables? <span class="tag">Best Practices</span></summary>
+        <p>Store colors, spacing, font-sizes as CSS variables in <code>:root</code> and reference via <code>var(--token)</code>. Switch themes by overriding variables on a container.</p>
+      </details>
+
+      <details>
+        <summary>57) Quick layout debugging tips? <span class="tag">Practical</span></summary>
+        <ul>
+          <li>Use DevTools inspector & computed styles.</li>
+          <li>Temporarily add outlines (<code>outline:1px solid red</code>) to visualize boxes.</li>
+          <li>Check computed box model and applied style order.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>58) Footer / meta: last updated & author note <span class="tag">Meta</span></summary>
+        <p>Last updated: <strong>September 4, 2025</strong> — Made by <strong>Deep Chandra Joshi</strong>. Add this file to your <code>css-interview-questions</code> repo as the FAQ page.</p>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>&lt;!-- Example: Add this file to your repo --&gt;
+git add css-interview-questions.html
+git commit -m "Add CSS FAQ page"
+git push</code></pre>
+        </div>
+      </details>
+    </section>
+
+    <a href="#top" class="top" aria-label="Back to top">↑</a>
+
+    <footer>
+      <p>
+        Designed by <strong><a href="https://github.com/deepchandrajoshi" target="_blank">Deep Chandra Joshi</a></strong> | © 2025 CSS Interview Questions
+      </p>
+    </footer>
+
+    <script>
+      // copyCode: copy the PRE content (plain text) to clipboard and give feedback
+      function copyCode(btn) {
+        try {
+          const pre = btn.nextElementSibling;
+          // If a wrapping <pre><code> exists, we want the pre's innerText (preserves formatting)
+          const text = pre.innerText;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard
+              .writeText(text)
+              .then(() => {
+                btn.textContent = "Copied!";
+                setTimeout(() => (btn.textContent = "Copy"), 2000);
+              })
+              .catch(() => flashFallback(btn));
+          } else {
+            // fallback
+            flashFallback(btn, text);
+          }
+        } catch (e) {
+          flashFallback(btn);
+        }
+      }
+
+      function flashFallback(btn, text) {
+        // fallback approach using textarea
+        try {
+          const textarea = document.createElement("textarea");
+          textarea.value = text || btn.nextElementSibling.innerText;
+          textarea.setAttribute("readonly", "");
+          textarea.style.position = "absolute";
+          textarea.style.left = "-9999px";
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand("copy");
+          document.body.removeChild(textarea);
+          btn.textContent = "Copied!";
+          setTimeout(() => (btn.textContent = "Copy"), 2000);
+        } catch (err) {
+          btn.textContent = "Failed";
+          setTimeout(() => (btn.textContent = "Copy"), 2000);
+        }
+      }
+    </script>
+  </body>
+</html>
